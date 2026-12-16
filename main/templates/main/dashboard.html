@@ -1,0 +1,83 @@
+{% extends 'main/base.html' %}
+{% load main_extras %}
+
+{% block title %}Overview - Nexus Bank{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div>
+        <p class="eyebrow">Bank command center</p>
+        <h1>Good day, <span>Team.</span></h1>
+        <p>Monitor customers, balances, transactions, and loan activity from one animated workspace.</p>
+    </div>
+    <a class="header-button" href="{% url 'admin:index' %}">
+        <span>＋</span> Manage records
+    </a>
+</section>
+
+<section class="stats-grid" aria-label="Bank overview">
+    <article class="stat-card">
+        <span class="stat-icon">♙</span>
+        <strong>{{ customer_count }}</strong>
+        <span>Total customers</span>
+    </article>
+    <article class="stat-card">
+        <span class="stat-icon">▦</span>
+        <strong>{{ account_count }}</strong>
+        <span>Active accounts</span>
+    </article>
+    <article class="stat-card">
+        <span class="stat-icon">₹</span>
+        <strong>₹{{ total_balance|inr }}</strong>
+        <span>Total balance</span>
+    </article>
+    <article class="stat-card">
+        <span class="stat-icon">◷</span>
+        <strong>{{ pending_loans }}</strong>
+        <span>Pending loans</span>
+    </article>
+</section>
+
+<section class="panel">
+    <div class="panel-heading">
+        <div>
+            <h2>Recent transactions</h2>
+            <p>The latest account activity across the bank.</p>
+        </div>
+        <a class="secondary-button" href="{% url 'main:transaction_list' %}">View all →</a>
+    </div>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>Date</th><th>Account</th><th>Customer</th><th>Type</th><th>Amount</th></tr></thead>
+            <tbody>
+            {% for transaction in recent_transactions %}
+                <tr data-searchable>
+                    <td>{{ transaction.created_at|date:"M j, Y H:i" }}</td>
+                    <td><a class="table-link" href="{% url 'main:account_detail' transaction.account.pk %}">{{ transaction.account.account_number }}</a></td>
+                    <td>{{ transaction.account.customer.full_name }}</td>
+                    <td><span class="type-pill">{{ transaction.get_transaction_type_display }}</span></td>
+                    <td><strong>₹{{ transaction.amount|inr }}</strong></td>
+                </tr>
+            {% empty %}
+                <tr><td class="empty-row" colspan="5"><strong>No transactions yet</strong>New account activity will appear here.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section class="quick-grid" aria-label="Quick actions">
+    <a class="quick-card" href="{% url 'main:customer_list' %}">
+        <span>♙</span><div><strong>Customers</strong><small>Profiles and account ownership</small></div>
+    </a>
+    <a class="quick-card" href="{% url 'main:account_list' %}">
+        <span>▦</span><div><strong>Accounts</strong><small>Balances and account status</small></div>
+    </a>
+    <a class="quick-card" href="{% url 'main:transaction_list' %}">
+        <span>⇄</span><div><strong>Transactions</strong><small>Deposits, withdrawals and transfers</small></div>
+    </a>
+    <a class="quick-card" href="{% url 'main:loan_list' %}">
+        <span>₹</span><div><strong>Loans</strong><small>Applications and approvals</small></div>
+    </a>
+</section>
+{% endblock %}

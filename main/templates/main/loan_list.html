@@ -1,0 +1,53 @@
+{% extends 'main/base.html' %}
+{% load main_extras %}
+
+{% block title %}Loans - Nexus Bank{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div>
+        <p class="eyebrow">Credit workspace</p>
+        <h1>Loan <span>Applications.</span></h1>
+        <p>Review loan requests, terms, monthly payments, and approval status.</p>
+    </div>
+    <a class="header-button" href="{% url 'admin:main_loan_add' %}"><span>＋</span> New loan</a>
+</section>
+
+<section class="stats-grid">
+    <article class="stat-card"><span class="stat-icon">₹</span><strong>{{ loans|length }}</strong><span>Loan applications</span></article>
+    <article class="stat-card"><span class="stat-icon">◷</span><strong>Pending</strong><span>Awaiting review</span></article>
+    <article class="stat-card"><span class="stat-icon">✓</span><strong>Approved</strong><span>Ready for disbursement</span></article>
+    <article class="stat-card"><span class="stat-icon">▦</span><strong>EMI</strong><span>Monthly payment calculation</span></article>
+</section>
+
+<section class="panel">
+    <div class="panel-toolbar">
+        <div><h2>Loan records</h2><p>Search by loan number, customer, amount, term, or status.</p></div>
+        <label class="search-box">
+            <span aria-hidden="true">⌕</span>
+            <span class="sr-only">Search loans</span>
+            <input type="search" placeholder="Search loans..." data-table-search="#loan-table">
+        </label>
+    </div>
+    <div class="table-wrap">
+        <table id="loan-table">
+            <thead><tr><th>Loan</th><th>Customer</th><th>Amount</th><th>Term</th><th>Monthly payment</th><th>Status</th></tr></thead>
+            <tbody>
+            {% for loan in loans %}
+                <tr data-searchable>
+                    <td><strong>{{ loan.loan_number }}</strong></td>
+                    <td><a class="table-link" href="{% url 'main:customer_detail' loan.customer.pk %}">{{ loan.customer.full_name }}</a></td>
+                    <td><strong>₹{{ loan.amount|inr }}</strong></td>
+                    <td>{{ loan.term_months }} months</td>
+                    <td>₹{{ loan.monthly_payment|inr }}</td>
+                    <td><span class="status-pill {{ loan.status }}">{{ loan.get_status_display }}</span></td>
+                </tr>
+            {% empty %}
+                <tr><td class="empty-row" colspan="6"><strong>No loans yet</strong>Create a loan application from the admin panel.</td></tr>
+            {% endfor %}
+            <tr data-no-results hidden><td class="empty-row" colspan="6"><strong>No matching loans</strong>Try another search term.</td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

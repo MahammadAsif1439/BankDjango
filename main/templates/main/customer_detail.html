@@ -1,0 +1,66 @@
+{% extends 'main/base.html' %}
+{% load main_extras %}
+
+{% block title %}{{ customer.full_name }} - Nexus Bank{% endblock %}
+
+{% block content %}
+<section class="profile-card">
+    <div class="profile-avatar">{{ customer.full_name|slice:":1"|upper }}</div>
+    <div>
+        <p class="eyebrow">Customer profile</p>
+        <h1>{{ customer.full_name }}</h1>
+        <p>{{ customer.email }} · {{ customer.phone }}</p>
+    </div>
+    <div class="profile-meta">
+        <span>Customer since {{ customer.created_at|date:"M Y" }}</span>
+        <span>{{ customer.accounts.count }} accounts</span>
+    </div>
+</section>
+
+<section class="panel">
+    <div class="panel-heading">
+        <div><h2>Customer accounts</h2><p>Balances and account status for {{ customer.full_name }}.</p></div>
+        <a class="secondary-button" href="{% url 'admin:main_bankaccount_add' %}">＋ Add account</a>
+    </div>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>Account</th><th>Type</th><th>Balance</th><th>Status</th></tr></thead>
+            <tbody>
+            {% for account in customer.accounts.all %}
+                <tr data-searchable>
+                    <td><a class="table-link" href="{% url 'main:account_detail' account.pk %}">{{ account.account_number }}</a></td>
+                    <td>{{ account.get_account_type_display }}</td>
+                    <td><strong>₹{{ account.balance|inr }}</strong></td>
+                    <td><span class="status-pill {{ account.status }}">{{ account.get_status_display }}</span></td>
+                </tr>
+            {% empty %}
+                <tr><td class="empty-row" colspan="4"><strong>No accounts</strong>This customer does not have a bank account yet.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section class="panel">
+    <div class="panel-heading">
+        <div><h2>Loan history</h2><p>Applications linked to this customer.</p></div>
+    </div>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>Loan number</th><th>Amount</th><th>Term</th><th>Status</th></tr></thead>
+            <tbody>
+            {% for loan in customer.loans.all %}
+                <tr>
+                    <td><strong>{{ loan.loan_number }}</strong></td>
+                    <td>₹{{ loan.amount|inr }}</td>
+                    <td>{{ loan.term_months }} months</td>
+                    <td><span class="status-pill {{ loan.status }}">{{ loan.get_status_display }}</span></td>
+                </tr>
+            {% empty %}
+                <tr><td class="empty-row" colspan="4"><strong>No loans</strong>No loan applications are linked to this customer.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

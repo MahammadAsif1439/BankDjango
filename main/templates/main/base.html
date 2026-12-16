@@ -1,0 +1,66 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Bank Management{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'main/css/styles.css' %}">
+    <link rel="stylesheet" href="{% static 'main/css/assistant.css' %}">
+</head>
+<body>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+
+    <header class="bank-header">
+        <a class="brand" href="{% url 'main:dashboard' %}">
+            <span class="brand-mark">N</span>
+            <span><strong>Nexus Bank</strong><small>Management Suite</small></span>
+        </a>
+        <nav class="bank-nav" aria-label="Bank navigation">
+            <a href="{% url 'main:dashboard' %}" data-route="dashboard">
+                <span>⌂</span> Overview
+            </a>
+            <a href="{% url 'main:customer_list' %}" data-route="customers">
+                <span>♙</span> Customers
+            </a>
+            <a href="{% url 'main:account_list' %}" data-route="accounts">
+                <span>▦</span> Accounts
+            </a>
+            <a href="{% url 'main:transaction_list' %}" data-route="transactions">
+                <span>⇄</span> Transactions
+            </a>
+            <a href="{% url 'main:loan_list' %}" data-route="loans">
+                <span>₹</span> Loans
+            </a>
+        </nav>
+        <div class="header-actions">
+            <a class="task-link" href="{% url 'main:todo_list' %}">
+                <span class="action-icon">✓</span>
+                <span>TaskFlow</span>
+            </a>
+            <a class="admin-link" href="{% url 'admin:index' %}">
+                <span class="action-icon">⚙</span>
+                <span>Admin</span>
+            </a>
+            <form class="logout-form" method="post" action="{% url 'main:logout' %}">
+                {% csrf_token %}
+                <button class="logout-link" type="submit">
+                <span class="logout-switch" aria-hidden="true">
+                    <span class="switch-knob"></span>
+                </span>
+                <span>Logout</span>
+                </button>
+            </form>
+        </div>
+    </header>
+
+    <main class="bank-shell">
+        {% block content %}{% endblock %}
+    </main>
+
+    {% include 'main/assistant.html' %}
+    <script src="{% static 'main/js/bank.js' %}" defer></script>
+    <script src="{% static 'main/js/assistant.js' %}" defer></script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+{% extends 'main/base.html' %}
+{% load main_extras %}
+
+{% block title %}Customers - Nexus Bank{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div>
+        <p class="eyebrow">Customer directory</p>
+        <h1>Bank <span>Customers.</span></h1>
+        <p>View customer profiles, ownership, account counts, and total account balances.</p>
+    </div>
+    <a class="header-button" href="{% url 'admin:main_customer_add' %}"><span>＋</span> Add customer</a>
+</section>
+
+<section class="stats-grid">
+    <article class="stat-card"><span class="stat-icon">♙</span><strong>{{ customers|length }}</strong><span>Customer profiles</span></article>
+    <article class="stat-card"><span class="stat-icon">▦</span><strong>Accounts</strong><span>Linked to customers</span></article>
+    <article class="stat-card"><span class="stat-icon">₹</span><strong>INR</strong><span>Indian rupee balances</span></article>
+    <article class="stat-card"><span class="stat-icon">✓</span><strong>Verified</strong><span>Bank records</span></article>
+</section>
+
+<section class="panel">
+    <div class="panel-toolbar">
+        <div>
+            <h2>Customer records</h2>
+            <p>Search by name, email, phone, or account count.</p>
+        </div>
+        <label class="search-box">
+            <span aria-hidden="true">⌕</span>
+            <span class="sr-only">Search customers</span>
+            <input type="search" placeholder="Search customers..." data-table-search="#customer-table">
+        </label>
+    </div>
+    <div class="table-wrap">
+        <table id="customer-table">
+            <thead><tr><th>Customer</th><th>Email</th><th>Phone</th><th>Accounts</th><th>Total balance</th></tr></thead>
+            <tbody>
+            {% for customer in customers %}
+                <tr data-searchable>
+                    <td><a class="table-link" href="{% url 'main:customer_detail' customer.pk %}">{{ customer.full_name }}</a></td>
+                    <td>{{ customer.email }}</td>
+                    <td>{{ customer.phone }}</td>
+                    <td><span class="type-pill">{{ customer.account_count }}</span></td>
+                    <td><strong>₹{{ customer.total_balance|default:"0.00"|inr }}</strong></td>
+                </tr>
+            {% empty %}
+                <tr><td class="empty-row" colspan="5"><strong>No customers yet</strong>Add the first customer from the admin panel.</td></tr>
+            {% endfor %}
+            <tr data-no-results hidden><td class="empty-row" colspan="5"><strong>No matching customers</strong>Try another search term.</td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

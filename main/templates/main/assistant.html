@@ -1,0 +1,70 @@
+<aside class="nexus-agent robot-idle" id="nexus-agent" aria-label="Nexus Bank AI guide and robot companion">
+    <div class="robot-whisper" id="robot-whisper" role="status" aria-live="polite"></div>
+    <button class="agent-launcher" id="agent-launcher" type="button" aria-label="Open Nexus AI guide" aria-expanded="false">
+        <span class="agent-pulse"></span>
+        <span class="robot-toy" aria-hidden="true">
+            <span class="robot-antenna"><i></i></span>
+            <span class="robot-head">
+                <i class="robot-ear robot-ear-left"></i>
+                <i class="robot-ear robot-ear-right"></i>
+                <span class="robot-brow robot-brow-left"></span>
+                <span class="robot-brow robot-brow-right"></span>
+                <span class="robot-eyes">
+                    <i class="robot-eye"><b></b></i>
+                    <i class="robot-eye"><b></b></i>
+                </span>
+                <span class="robot-mouth"></span>
+                <i class="robot-cheek robot-cheek-left"></i>
+                <i class="robot-cheek robot-cheek-right"></i>
+            </span>
+            <span class="robot-neck"></span>
+            <span class="robot-body">
+                <i></i><i></i><i></i>
+            </span>
+        </span>
+        <span class="agent-launcher-copy">
+            <strong>Nexus</strong>
+            <small id="robot-mood">Your friendly guide</small>
+        </span>
+    </button>
+
+    <section class="agent-window" id="agent-window" aria-hidden="true" aria-labelledby="agent-title">
+        <header class="agent-header">
+            <div class="agent-avatar mini-robot" aria-hidden="true">
+                <i></i><i></i><b></b>
+            </div>
+            <div>
+                <p id="agent-title">Nexus AI Guide</p>
+                <span><i></i> Online · Website expert</span>
+            </div>
+            <button id="agent-close" type="button" aria-label="Close AI guide">×</button>
+        </header>
+
+        <div class="agent-messages" id="agent-messages" aria-live="polite">
+            <article class="agent-message bot-message">
+                <div class="message-avatar mini-robot" aria-hidden="true">
+                    <i></i><i></i><b></b>
+                </div>
+                <div>
+                    <strong>Hello! I’m Nexus AI.</strong>
+                    <p>I can explain Overview, Customers, Accounts, Transactions, Loans, Tasks, Login, and Admin. Ask me anything about this website.</p>
+                </div>
+            </article>
+        </div>
+
+        <div class="agent-suggestions" id="agent-suggestions">
+            <button type="button" data-question="Explain the overview page">Overview</button>
+            <button type="button" data-question="How do customers work">Customers</button>
+            <button type="button" data-question="How do accounts work">Accounts</button>
+            <button type="button" data-question="Explain transactions">Transactions</button>
+            <button type="button" data-question="How do loans work">Loans</button>
+            <button type="button" data-question="How do tasks work">Tasks</button>
+        </div>
+
+        <form class="agent-form" id="agent-form">
+            <label class="sr-only" for="agent-input">Ask Nexus AI a question</label>
+            <input id="agent-input" type="text" maxlength="180" autocomplete="off" placeholder="Ask about any page...">
+            <button type="submit" aria-label="Send question">→</button>
+        </form>
+    </section>
+</aside>

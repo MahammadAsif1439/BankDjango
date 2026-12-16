@@ -1,0 +1,109 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Staff Login - Nexus Bank</title>
+    <link rel="stylesheet" href="{% static 'main/css/login.css' %}">
+    <link rel="stylesheet" href="{% static 'main/css/assistant.css' %}">
+</head>
+<body>
+    <div class="orb orb-one"></div>
+    <div class="orb orb-two"></div>
+
+    <main class="login-shell">
+        <section class="brand-panel">
+            <a class="brand" href="{% url 'main:login' %}">
+                <span class="brand-mark">N</span>
+                <span><strong>Nexus Bank</strong><small>Management Suite</small></span>
+            </a>
+            <div class="brand-copy">
+                <p class="eyebrow">Secure staff workspace</p>
+                <h1>Banking operations,<br><span>beautifully managed.</span></h1>
+                <p>Access customers, accounts, transactions, and loan workflows from one secure dashboard.</p>
+            </div>
+            <div class="feature-list">
+                <span><b>✓</b> Secure staff authentication</span>
+                <span><b>✓</b> Complete account overview</span>
+                <span><b>✓</b> INR transaction tracking</span>
+            </div>
+        </section>
+
+        <section class="login-panel">
+            <div class="login-card">
+                <div class="login-heading">
+                    <span class="lock-icon">●</span>
+                    <p class="eyebrow">Welcome back</p>
+                    <h2>Staff sign in</h2>
+                    <p>Enter your bank account credentials to continue.</p>
+                </div>
+
+                {% if form.non_field_errors %}
+                    <div class="error-message" role="alert">
+                        {% for error in form.non_field_errors %}
+                            <span>{{ error }}</span>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+
+                <form method="post" action="{% url 'main:login' %}">
+                    {% csrf_token %}
+                    {% if next %}
+                        <input type="hidden" name="next" value="{{ next }}">
+                    {% endif %}
+
+                    <label for="id_username">Username</label>
+                    <div class="input-wrap">
+                        <span aria-hidden="true">♙</span>
+                        <input
+                            id="id_username"
+                            name="username"
+                            type="text"
+                            autocomplete="username"
+                            placeholder="Enter your username"
+                            value="{{ form.username.value|default:'' }}"
+                            required
+                            autofocus
+                        >
+                    </div>
+                    {% for error in form.username.errors %}
+                        <small class="field-error">{{ error }}</small>
+                    {% endfor %}
+
+                    <label for="id_password">Password</label>
+                    <div class="input-wrap">
+                        <span aria-hidden="true">●</span>
+                        <input
+                            id="id_password"
+                            name="password"
+                            type="password"
+                            autocomplete="current-password"
+                            placeholder="Enter your password"
+                            required
+                        >
+                        <button id="toggle-password" type="button" aria-label="Show password">Show</button>
+                    </div>
+                    {% for error in form.password.errors %}
+                        <small class="field-error">{{ error }}</small>
+                    {% endfor %}
+
+                    <button class="login-button" type="submit">
+                        <span>Sign in to dashboard</span>
+                        <span aria-hidden="true">→</span>
+                    </button>
+                </form>
+
+                <div class="login-footer">
+                    <span>Protected staff area</span>
+                    <a href="{% url 'admin:index' %}">Admin portal →</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    {% include 'main/assistant.html' %}
+    <script src="{% static 'main/js/login.js' %}" defer></script>
+    <script src="{% static 'main/js/assistant.js' %}" defer></script>
+</body>
+</html>

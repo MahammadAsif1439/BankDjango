@@ -1,0 +1,109 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TaskFlow - Animated To-Do List</title>
+    <link rel="stylesheet" href="{% static 'main/css/todo.css' %}">
+    <link rel="stylesheet" href="{% static 'main/css/assistant.css' %}">
+</head>
+<body>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+
+    <main class="todo-app">
+        <header class="app-header">
+            <div>
+                <p class="eyebrow">My workspace</p>
+                <h1>TaskFlow<span>.</span></h1>
+                <p class="subtitle">Plan clearly. Finish confidently.</p>
+            </div>
+            <button class="add-button" id="open-task-form" type="button">
+                <span aria-hidden="true">+</span> Add new task
+            </button>
+        </header>
+
+        <section class="overview" aria-label="Task overview">
+            <article class="overview-card">
+                <span class="card-icon">✓</span>
+                <div><strong id="completed-count">0</strong><small>Completed</small></div>
+            </article>
+            <article class="overview-card">
+                <span class="card-icon">◷</span>
+                <div><strong id="pending-count">0</strong><small>Pending</small></div>
+            </article>
+            <article class="overview-card progress-card">
+                <div class="progress-copy">
+                    <span>Progress</span><strong id="progress-percent">0%</strong>
+                </div>
+                <div class="progress-track"><span id="progress-bar"></span></div>
+            </article>
+        </section>
+
+        <section class="task-panel">
+            <div class="panel-toolbar">
+                <div class="filters" role="group" aria-label="Filter tasks">
+                    <button class="filter-button active" type="button" data-filter="all">All</button>
+                    <button class="filter-button" type="button" data-filter="pending">Pending</button>
+                    <button class="filter-button" type="button" data-filter="completed">Completed</button>
+                </div>
+                <label class="search-box">
+                    <span aria-hidden="true">⌕</span>
+                    <span class="sr-only">Search tasks</span>
+                    <input id="task-search" type="search" placeholder="Search tasks...">
+                </label>
+            </div>
+
+            <div id="task-list" class="task-list" aria-live="polite"></div>
+
+            <div id="empty-state" class="empty-state">
+                <div class="empty-icon">✓</div>
+                <h2>No tasks here</h2>
+                <p>Add a task to start planning your day.</p>
+            </div>
+        </section>
+    </main>
+
+    <div class="modal-backdrop" id="task-modal" aria-hidden="true">
+        <section class="task-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            <button class="close-button" id="close-task-form" type="button" aria-label="Close">×</button>
+            <p class="eyebrow" id="modal-kicker">Create task</p>
+            <h2 id="modal-title">Add a new task</h2>
+            <form id="task-form">
+                <input id="task-id" type="hidden">
+                <label for="task-title">Task title</label>
+                <input id="task-title" maxlength="80" required placeholder="What needs to be done?">
+
+                <label for="task-description">Description</label>
+                <textarea id="task-description" rows="4" maxlength="300" placeholder="Add details or a reminder..."></textarea>
+
+                <div class="form-row">
+                    <div>
+                        <label for="task-priority">Priority</label>
+                        <select id="task-priority">
+                            <option value="low">Low</option>
+                            <option value="medium" selected>Medium</option>
+                            <option value="high">High</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="task-due-date">Due date</label>
+                        <input id="task-due-date" type="date">
+                    </div>
+                </div>
+
+                <button class="save-button" id="save-task" type="submit">
+                    <span id="save-button-text">Save task</span>
+                    <span aria-hidden="true">→</span>
+                </button>
+            </form>
+        </section>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    {% include 'main/assistant.html' %}
+    <script src="{% static 'main/js/todo.js' %}" defer></script>
+    <script src="{% static 'main/js/assistant.js' %}" defer></script>
+</body>
+</html>

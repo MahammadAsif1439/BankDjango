@@ -1,0 +1,52 @@
+{% extends 'main/base.html' %}
+{% load main_extras %}
+
+{% block title %}Accounts - Nexus Bank{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div>
+        <p class="eyebrow">Account workspace</p>
+        <h1>Bank <span>Accounts.</span></h1>
+        <p>Review account types, balances, ownership, and operational status in one place.</p>
+    </div>
+    <a class="header-button" href="{% url 'admin:main_bankaccount_add' %}"><span>＋</span> Add account</a>
+</section>
+
+<section class="stats-grid">
+    <article class="stat-card"><span class="stat-icon">▦</span><strong>{{ accounts|length }}</strong><span>Total accounts</span></article>
+    <article class="stat-card"><span class="stat-icon">✓</span><strong>Active</strong><span>Operational status</span></article>
+    <article class="stat-card"><span class="stat-icon">₹</span><strong>INR</strong><span>Currency</span></article>
+    <article class="stat-card"><span class="stat-icon">⇄</span><strong>Live</strong><span>Transaction history</span></article>
+</section>
+
+<section class="panel">
+    <div class="panel-toolbar">
+        <div><h2>Account records</h2><p>Search account numbers, customers, types, or status.</p></div>
+        <label class="search-box">
+            <span aria-hidden="true">⌕</span>
+            <span class="sr-only">Search accounts</span>
+            <input type="search" placeholder="Search accounts..." data-table-search="#account-table">
+        </label>
+    </div>
+    <div class="table-wrap">
+        <table id="account-table">
+            <thead><tr><th>Account</th><th>Customer</th><th>Type</th><th>Balance</th><th>Status</th></tr></thead>
+            <tbody>
+            {% for account in accounts %}
+                <tr data-searchable>
+                    <td><a class="table-link" href="{% url 'main:account_detail' account.pk %}">{{ account.account_number }}</a></td>
+                    <td>{{ account.customer.full_name }}</td>
+                    <td>{{ account.get_account_type_display }}</td>
+                    <td><strong>₹{{ account.balance|inr }}</strong></td>
+                    <td><span class="status-pill {{ account.status }}">{{ account.get_status_display }}</span></td>
+                </tr>
+            {% empty %}
+                <tr><td class="empty-row" colspan="5"><strong>No accounts yet</strong>Create an account from the admin panel.</td></tr>
+            {% endfor %}
+            <tr data-no-results hidden><td class="empty-row" colspan="5"><strong>No matching accounts</strong>Try another search term.</td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

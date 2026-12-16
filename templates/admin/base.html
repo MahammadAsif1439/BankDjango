@@ -1,0 +1,13 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block extrastyle %}
+    {{ block.super }}
+    <link rel="stylesheet" href="{% static 'main/css/assistant.css' %}">
+{% endblock %}
+
+{% block footer %}
+    {{ block.super }}
+    {% include 'main/assistant.html' %}
+    <script src="{% static 'main/js/assistant.js' %}" defer></script>
+{% endblock %}

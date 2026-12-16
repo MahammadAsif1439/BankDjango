@@ -1,0 +1,53 @@
+{% extends 'main/base.html' %}
+{% load main_extras %}
+
+{% block title %}Account {{ account.account_number }} - Nexus Bank{% endblock %}
+
+{% block content %}
+<section class="balance-card">
+    <span class="stat-icon">₹</span>
+    <div>
+        <small>Available balance</small>
+        <strong>₹{{ account.balance|inr }}</strong>
+    </div>
+    <span class="status-pill {{ account.status }}">{{ account.get_status_display }}</span>
+</section>
+
+<section class="profile-card">
+    <div class="profile-avatar">{{ account.customer.full_name|slice:":1"|upper }}</div>
+    <div>
+        <p class="eyebrow">Account {{ account.account_number }}</p>
+        <h1>{{ account.customer.full_name }}</h1>
+        <p>{{ account.get_account_type_display }} account · Created {{ account.created_at|date:"M j, Y" }}</p>
+    </div>
+    <div class="profile-meta">
+        <span>{{ account.account_type|title }}</span>
+        <span>{{ transactions|length }} recent entries</span>
+    </div>
+</section>
+
+<section class="panel">
+    <div class="panel-heading">
+        <div><h2>Recent account activity</h2><p>Latest deposits, withdrawals, and transfers.</p></div>
+        <a class="secondary-button" href="{% url 'main:transaction_list' %}">All transactions →</a>
+    </div>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>Date</th><th>Type</th><th>Amount</th><th>Balance after</th><th>Destination</th></tr></thead>
+            <tbody>
+            {% for transaction in transactions %}
+                <tr>
+                    <td>{{ transaction.created_at|date:"M j, Y H:i" }}</td>
+                    <td><span class="type-pill">{{ transaction.get_transaction_type_display }}</span></td>
+                    <td><strong>₹{{ transaction.amount|inr }}</strong></td>
+                    <td>₹{{ transaction.balance_after|inr }}</td>
+                    <td>{{ transaction.destination_account.account_number|default:"-" }}</td>
+                </tr>
+            {% empty %}
+                <tr><td class="empty-row" colspan="5"><strong>No transactions</strong>This account has no recorded activity yet.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}
